@@ -1,0 +1,12 @@
+Welcome to the scriptRepo-Http wiki!
+# coding=UTF-8
+f = abs
+
+print(f(-100))
+
+
+def magic(x, y, func):
+    print(str(func(x)) + str(func(y)))
+
+
+magic(-100, -200, f)
