@@ -1,4 +1,3 @@
-Welcome to the scriptRepo-Http wiki!
 # coding=UTF-8
 f = abs
 
@@ -10,3 +9,15 @@ def magic(x, y, func):
 
 
 magic(-100, -200, f)
+
+
+def normalize(name):
+    return name[0].upper()+name[1:].lower()
+
+
+L1 = ['adam', 'LISA', 'barT']
+L2 = list(map(normalize, L1))
+print(L2)
+
+
+print(sorted(['bob', 'about', 'Zoo', 'Credit'], key=str.lower))
