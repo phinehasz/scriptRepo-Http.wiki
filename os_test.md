@@ -41,18 +41,17 @@ def get_git_url(url):
 
 
 def A():
-    print time.strftime("%Y-%m-%d %H:%M:%S",
-                        time.localtime()) >> log_file
+    print  >> log_file,time.strftime("%Y-%m-%d %H:%M:%S",time.localtime())
     
     for git_url in online_url_list:      
         if repo_set.__contains__(trunk_name):
         project_name, trunk_name = get_trunk_name(git_url, site)
             os.chdir(open_grok_project_repo)
             get_err_process_cmd(' '.join(['rm', '-rf', trunk_name]))
-            print 'delete off application: ' + '\n' >> log_file
+            print  >> log_file,'delete'
 
 
-def D(err): return 'fatal' in err or 'error' in err or 'warn' in err or 'failed' in err
+def D(err): return 'a' in err or 'b' in err
 
 
 def B(cmd):
