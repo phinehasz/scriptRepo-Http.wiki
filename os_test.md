@@ -57,7 +57,7 @@ def D(err): return 'fatal' in err or 'error' in err or 'warn' in err or 'failed'
 
 def B(cmd):
     stdout, stderr = subprocess.Popen(cmd, shell=True, stdout=subprocess.PIPE,
-                                      stdin=subprocess.PIPE).communicate()
+                                      stderr=subprocess.PIPE).communicate()
     err = stderr.decode('utf-8')
     return err
 
