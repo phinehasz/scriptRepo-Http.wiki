@@ -1,0 +1,185 @@
+public class BaseController {
+
+    /**
+     * 日志
+     */
+    protected static final Logger LOGGER = LoggerFactory.getLogger(BaseController.class);
+
+    /**
+     * 获取用户在buc的id
+     * @param request
+     * @return 结果
+     */
+    public Integer queryBucUserId(HttpServletRequest request) {
+        try {
+            BucSSOUser ssoUser = SimpleUserUtil.getBucSSOUser(request);
+            if (ssoUser != null) {
+                return ssoUser.getId();
+            }
+        } catch (Exception e) {
+            LogUtil.error(LOGGER, e, "获取buc用户id失败");
+        }
+        return -1;
+    }
+
+    /**
+     * 获取用户在buc的id
+     * @param request
+     * @return 结果
+     */
+    public BucSSOUser queryBucUser(HttpServletRequest request) {
+        try {
+            return SimpleUserUtil.getBucSSOUser(request);
+        } catch (Exception e) {
+            throw new RuntimeException("获取buc用户信息失败", e);
+        }
+    }
+
+    /**
+     * 组装带分页的结果
+     *
+     * @param pageList
+     * @return resultJson
+     */
+    protected JSONObject composePageResult(PageList pageList) {
+        //数据分组
+        JSONObject resultJson = new JSONObject();
+
+        //数据分组
+        resultJson.put(ControllerConstant.DATA_ARRAY, pageList);
+
+        //分页对象
+        JSONObject pageJson = new JSONObject();
+        pageJson.put(ControllerConstant.TOTAL, pageList.getPaginator().getItems());
+        pageJson.put(ControllerConstant.CURRENT_PAGE, pageList.getPaginator().getPage());
+        pageJson.put(ControllerConstant.PAGE_SIZE, pageList.getPaginator().getItemsPerPage());
+
+        resultJson.put(ControllerConstant.PAGINATION, pageJson);
+
+        return resultJson;
+    }
+
+    /**
+     * 获取请求数据
+     * @param request
+     * @return
+     */
+    public static String getRequestBodyData(HttpServletRequest request) {
+        StringBuffer data = new StringBuffer();
+        String line = null;
+        BufferedReader reader = null;
+        try {
+            reader = request.getReader();
+            while (null != (line = reader.readLine())) {
+                data.append(line);
+            }
+        } catch (Throwable e) {
+            com.ipay.ialicore.common.util.log.LogUtil.warn(LOGGER, e, "getRequestBodyData exception");
+        } finally {
+            if (reader != null) {
+                try {
+                    reader.close();
+                } catch (IOException e) {
+                    com.ipay.ialicore.common.util.log.LogUtil.warn(LOGGER, e, "getRequestBodyData close reader exception");
+                }
+            }
+        }
+        return data.toString();
+    }
+
+    /**
+     * 获取远端ip
+     * @param request
+     * @return
+     */
+    public String getRemoteIP(HttpServletRequest request) {
+        if (request.getHeader("x-forwarded-for") == null) {
+            return request.getRemoteAddr();
+        }
+        return request.getHeader("x-forwarded-for");
+    }
+#￥%……&*（）@RequestMapping(value = "")
+    @ResponseBody
+    public CommonApiResult sdugfhesigfe(@RequestBody) {
+
+        return ControllerTemplate.process(new AbstractControllerCallback<>() {
+            @Override
+            public void checkParameter() {
+                afef.check();
+            }
+
+            @Override
+            public ScanTaskResult executeService() {
+                return sfdsedf.dgr();
+%……&*（）（*&……%￥public final class ControllerTemplate {
+
+    /** 服务日志 */
+    private static final Logger LOGGER = LoggerFactory.getLogger("BIZ-ERROR");
+
+    /** 请求摘要日志 */
+    private static final Logger DIGEST_LOGGER = LoggerFactory.getLogger("CONTROLLER-DIGEST");
+
+    /**
+     * 处理器
+     *
+     * @param callback
+     * @param params 用户需要打日志的参数
+     * @return CommonApiResult
+     */
+    public static <T> CommonApiResult process(AbstractControllerCallback<T> callback, Object... params) {
+        CommonApiResult response = null;
+        try {
+
+            //1、性能日志，需设定traceId
+            Profiler.enter(String.format("service begin: sofaId:[%s]", EventContextUtil
+                    .getEventContextFromTracer().getTraceID()));
+
+            //2.参数检查
+            callback.checkParameter();
+
+            //3.事务回调方法
+            T result = callback.executeService();
+
+            //4.组装结果
+            if (result instanceof CommonApiResult) {
+                response = (CommonApiResult) result;
+            } else {
+                response = new CommonApiResult(true, result);
+            }
+
+        } catch (CodelensException clEx) {
+            String msg = String.format(
+                    "controller template execute error; errorCode=%s, errorMsg=%s.",
+                    clEx.getErrorCode(), clEx.getMessage());
+            LogUtil.warn(LOGGER, clEx, msg);
+            response = new CommonApiResult(clEx.getErrorCode(), clEx.getMessage());
+        } catch (Exception e) {
+            LogUtil.error(LOGGER, e, "controller template execute unknown exception.");
+            response = new CommonApiResult(CommonErrorCode.UNKNOWN_EXCEPTION, "unknown exception!");
+        } finally {
+            // 清除性能计数上下文
+            Profiler.release();
+            LogUtil.info(DIGEST_LOGGER, String.format("ApiRequest=[%s], ApiResult=[%s].", JSON.toJSONString(params),
+                    response.toDigestString()));
+        }
+
+        return response;
+    }
+
+     public abstract class AbstractControllerCallback<T> {
+
+    /**
+     * 参数检查
+     */
+    public void checkParameter() {
+        // 空实现
+    }
+
+    /**
+     * 执行业务
+     *
+     * @return 执行业务结果
+     */
+    public abstract T executeService();
+
+}
