@@ -1,3 +1,5 @@
+*如何测试规则:*  
+[test findbugs rule with filter files](http://findbugs.sourceforge.net/manual/filter.html)  
 new class extend :  
 
 `OpcodeStackDetector 字节码检测类`  
