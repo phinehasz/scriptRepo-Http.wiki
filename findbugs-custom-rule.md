@@ -1,6 +1,7 @@
 *如何测试规则:*  
 [test findbugs rule with filter files](http://findbugs.sourceforge.net/manual/filter.html)  
 http://findbugs.sourceforge.net/manual/running.html  
+https://spotbugs.readthedocs.io/en/latest/running.html  
 new class extend :  
 
 `OpcodeStackDetector 字节码检测类`  
