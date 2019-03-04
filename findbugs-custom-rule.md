@@ -1,6 +1,6 @@
 *如何测试规则:*  
 download spotbugs-3.1.3, open bin/spotbugs  
-``spotbugs.bat -textui -include <include.xml> <my.jar or class>```
+`spotbugs.bat -textui -include <include.xml> <my.jar or class>`  
 [test findbugs rule with filter files](http://findbugs.sourceforge.net/manual/filter.html)  
 http://findbugs.sourceforge.net/manual/running.html  
 https://spotbugs.readthedocs.io/en/latest/running.html  
